@@ -1,0 +1,54 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Bluetooth Headphones",
+      "price": 79.99,
+      "category": "Electronics",
+      "description": "High-quality wireless headphones with noise cancellation",
+      "inStock": true,
+      "rating": 4.5,
+      "reviews": 128
+    },
+    {
+      "id": 2,
+      "name": "Smartphone Case",
+      "price": 19.99,
+      "category": "Accessories",
+      "description": "Durable protective case for smartphones",
+      "inStock": true,
+      "rating": 4.2,
+      "reviews": 256
+    },
+    {
+      "id": 3,
+      "name": "Laptop Stand",
+      "price": 45.00,
+      "category": "Office",
+      "description": "Adjustable laptop stand for better ergonomics",
+      "inStock": false,
+      "rating": 4.7,
+      "reviews": 89
+    },
+    {
+      "id": 4,
+      "name": "Wireless Mouse",
+      "price": 29.99,
+      "category": "Electronics",
+      "description": "Ergonomic wireless mouse with long battery life",
+      "inStock": true,
+      "rating": 4.3,
+      "reviews": 174
+    },
+    {
+      "id": 5,
+      "name": "USB-C Hub",
+      "price": 69.99,
+      "category": "Electronics",
+      "description": "Multi-port USB-C hub with HDMI and USB 3.0 ports",
+      "inStock": true,
+      "rating": 4.6,
+      "reviews": 203
+    }
+  ]
+}

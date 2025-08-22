@@ -1,0 +1,100 @@
+# Docker Compose for full testing environment
+version: '3.8'
+
+services:
+  # Application under test
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=test
+      - API_URL=http://api:3001
+    depends_on:
+      - database
+      - redis
+    volumes:
+      - ./src:/app/src
+    command: npm start
+
+  # API service
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=test
+      - DATABASE_URL=postgres://testuser:testpass@database:5432/testdb
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - database
+      - redis
+
+  # Database
+  database:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: testdb
+      POSTGRES_USER: testuser
+      POSTGRES_PASSWORD: testpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # Redis for caching/sessions
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # Cypress testing service
+  cypress:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - app
+      - api
+    environment:
+      - CYPRESS_BASE_URL=http://app:3000
+      - CYPRESS_API_URL=http://api:3001
+      - CYPRESS_ENVIRONMENT=docker
+    volumes:
+      - ./cypress/videos:/app/cypress/videos
+      - ./cypress/screenshots:/app/cypress/screenshots
+      - ./cypress/reports:/app/cypress/reports
+      - ./cypress/downloads:/app/cypress/downloads
+    command: ["npm", "run", "cy:run"]
+    
+  # Cypress interactive mode
+  cypress-open:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - app
+      - api
+    environment:
+      - DISPLAY=:0
+      - CYPRESS_BASE_URL=http://app:3000
+      - CYPRESS_API_URL=http://api:3001
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./cypress:/app/cypress
+      - ./cypress.config.js:/app/cypress.config.js
+    command: ["npm", "run", "cy:open"]
+    network_mode: host
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  default:
+    name: cypress-network

@@ -1,0 +1,18 @@
+{
+  "e2e": {
+    "baseUrl": "https://staging.example.com",
+    "env": {
+      "apiUrl": "https://api.staging.example.com",
+      "environment": "staging"
+    },
+    "video": true,
+    "screenshotOnRunFailure": true,
+    "reporter": "mochawesome",
+    "reporterOptions": {
+      "reportDir": "cypress/reports/staging",
+      "overwrite": false,
+      "html": true,
+      "json": true
+    }
+  }
+}
